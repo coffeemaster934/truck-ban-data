@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "last_updated": "2026-11-24",
+  "version": 6,
+  "last_updated": "2026-12-07",
   "countries": {
     "AT": {
       "country_name": "AT",
@@ -1824,8 +1824,12 @@
           "name": "Día de Andalucía"
         },
         {
-          "date": "2026-03-01",
+          "date": "2026-03-02",
           "name": "Dia de les Illes Balears"
+        },
+        {
+          "date": "2026-03-19",
+          "name": "San José"
         },
         {
           "date": "2026-04-02",
@@ -1924,8 +1928,16 @@
           "name": "Día de todos los Santos"
         },
         {
+          "date": "2026-11-02",
+          "name": "Día siguiente a Todos los Santos"
+        },
+        {
           "date": "2026-12-06",
           "name": "Día de la Constitución"
+        },
+        {
+          "date": "2026-12-07",
+          "name": "Lunes siguiente al Día de la Constitución Española"
         },
         {
           "date": "2026-12-08",
