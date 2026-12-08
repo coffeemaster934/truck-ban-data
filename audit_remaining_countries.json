@@ -1,0 +1,451 @@
+{
+  "audited_at": "2026-12-08T08:06:11.791366+00:00",
+  "year": 2026,
+  "scope": "EU country source availability only",
+  "ban_feed_modified": false,
+  "countries": [
+    {
+      "code": "AT",
+      "timezone": "Europe/Vienna",
+      "official_portal": "https://www.asfinag.at/",
+      "official_portal_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "BE",
+      "timezone": "Europe/Brussels",
+      "official_portal": "https://mobilite.belgium.be/",
+      "official_portal_status": {
+        "reachable": false,
+        "status": 400,
+        "error": "HTTP Error 400: Bad Request"
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "BG",
+      "timezone": "Europe/Sofia",
+      "official_portal": "https://www.api.bg/",
+      "official_portal_status": {
+        "reachable": false,
+        "status": null,
+        "error": "<urlopen error timed out>"
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "HR",
+      "timezone": "Europe/Zagreb",
+      "official_portal": "https://mup.gov.hr/",
+      "official_portal_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "CY",
+      "timezone": "Asia/Nicosia",
+      "official_portal": "https://www.mcw.gov.cy/",
+      "official_portal_status": {
+        "reachable": false,
+        "status": null,
+        "error": "<urlopen error timed out>"
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "CZ",
+      "timezone": "Europe/Prague",
+      "official_portal": "https://www.mdcr.cz/",
+      "official_portal_status": {
+        "reachable": false,
+        "status": null,
+        "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1147)>"
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "DK",
+      "timezone": "Europe/Copenhagen",
+      "official_portal": "https://vd.dk/",
+      "official_portal_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "EE",
+      "timezone": "Europe/Tallinn",
+      "official_portal": "https://transpordiamet.ee/",
+      "official_portal_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "FI",
+      "timezone": "Europe/Helsinki",
+      "official_portal": "https://vayla.fi/",
+      "official_portal_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "FR",
+      "timezone": "Europe/Paris",
+      "official_portal": "https://www.bison-fute.gouv.fr/",
+      "official_portal_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "DE",
+      "timezone": "Europe/Berlin",
+      "official_portal": "https://www.bag.bund.de/",
+      "official_portal_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "GR",
+      "timezone": "Europe/Athens",
+      "official_portal": "https://www.astynomia.gr/",
+      "official_portal_status": {
+        "reachable": false,
+        "status": 403,
+        "error": "HTTP Error 403: Forbidden"
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "HU",
+      "timezone": "Europe/Budapest",
+      "official_portal": "https://www.utinform.hu/",
+      "official_portal_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "IE",
+      "timezone": "Europe/Dublin",
+      "official_portal": "https://www.gov.ie/en/organisation/department-of-transport/",
+      "official_portal_status": {
+        "reachable": false,
+        "status": 403,
+        "error": "HTTP Error 403: Forbidden"
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "IT",
+      "timezone": "Europe/Rome",
+      "official_portal": "https://www.mit.gov.it/",
+      "official_portal_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "LV",
+      "timezone": "Europe/Riga",
+      "official_portal": "https://www.lvceli.lv/",
+      "official_portal_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "LT",
+      "timezone": "Europe/Vilnius",
+      "official_portal": "https://lakd.lrv.lt/",
+      "official_portal_status": {
+        "reachable": false,
+        "status": null,
+        "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "LU",
+      "timezone": "Europe/Luxembourg",
+      "official_portal": "https://transports.gouv.lu/",
+      "official_portal_status": {
+        "reachable": false,
+        "status": null,
+        "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "MT",
+      "timezone": "Europe/Malta",
+      "official_portal": "https://www.transport.gov.mt/",
+      "official_portal_status": {
+        "reachable": false,
+        "status": 403,
+        "error": "HTTP Error 403: Forbidden"
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "NL",
+      "timezone": "Europe/Amsterdam",
+      "official_portal": "https://www.rijkswaterstaat.nl/",
+      "official_portal_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "PL",
+      "timezone": "Europe/Warsaw",
+      "official_portal": "https://www.gov.pl/web/infrastruktura",
+      "official_portal_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "PT",
+      "timezone": "Europe/Lisbon",
+      "official_portal": "https://www.imt-ip.pt/",
+      "official_portal_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "RO",
+      "timezone": "Europe/Bucharest",
+      "official_portal": "https://www.cnadnr.ro/",
+      "official_portal_status": {
+        "reachable": false,
+        "status": 503,
+        "error": "HTTP Error 503: Service Temporarily Unavailable"
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "SK",
+      "timezone": "Europe/Bratislava",
+      "official_portal": "https://www.mindop.sk/",
+      "official_portal_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "SI",
+      "timezone": "Europe/Ljubljana",
+      "official_portal": "https://www.gov.si/",
+      "official_portal_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "ES",
+      "timezone": "Europe/Madrid",
+      "official_portal": "https://www.dgt.es/",
+      "official_portal_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    },
+    {
+      "code": "SE",
+      "timezone": "Europe/Stockholm",
+      "official_portal": "https://www.trafikverket.se/",
+      "official_portal_status": {
+        "reachable": false,
+        "status": null,
+        "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1147)>"
+      },
+      "public_holiday_feed_status": {
+        "reachable": true,
+        "status": 200
+      },
+      "truck_ban_rule_status": "LOCAL_RULES_AND_MANUAL_OFFICIAL_REVIEW_REQUIRED",
+      "feed_change_allowed": false,
+      "manual_audit_required": true
+    }
+  ]
+}

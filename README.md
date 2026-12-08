@@ -43,3 +43,15 @@ countries' generated data.
 The workflow's email notification is optional. To enable it, add the Gmail app
 password as the repository Actions secret `GMAIL_APP_PASSWORD`. Without that
 secret, feed updates still complete and only the email notification is skipped.
+
+To inventory official transport portals and public-holiday calendar availability
+for the remaining EU countries without changing feed data, run:
+
+```bash
+python audit_remaining_countries.py --year 2026
+```
+
+The command writes `audit_remaining_countries.json`. It does not edit
+`bans.json`, infer truck bans from public holidays, or mark a country audit as
+complete. Reachability and source availability still require manual comparison
+against the applicable official transport authority material.
