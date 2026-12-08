@@ -1,4 +1,4 @@
-name: Daily Public Holiday Calendar Update
+name: Daily Truck Ban Data Update
 
 on:
   schedule:
@@ -19,10 +19,10 @@ jobs:
         with:
           python-version: '3.10'
 
-      - name: Test holiday feed rules
+      - name: Test ban data feed rules
         run: python -m unittest -v
 
-      - name: Run update script
+      - name: Refresh feed and verify official sources
         env:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: python update_bans.py

@@ -1,16 +1,61 @@
+import argparse
 import json
 from datetime import datetime
 import urllib.request
 import hashlib
+import re
 import time
 import os
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart 
 
 VERIFIED_HOLIDAY_BANS = {}
 VERIFIED_POLISH_SUMMER_BANS = {}
+FR_AURA_WINTER_ROADS = [
+    "Bourg-en-Bresse / Chamonix",
+    "Lyon / Chambéry / Tarentaise / Maurienne",
+    "Lyon / Grenoble / Briançon",
+    "Bellegarde and Saint-Julien-en-Genevois / Annecy / Albertville",
+    "Sallanches / Albertville",
+    "Chambéry / Annecy / Scientrier",
+    "Grenoble / Chambéry",
+]
+FR_AURA_WINTER_DATES_2026 = [
+    "2026-02-07",
+    "2026-02-14",
+    "2026-02-21",
+    "2026-02-28",
+    "2026-03-07",
+]
+FR_AURA_WINTER_RESTRICTION_2026 = {
+    "name": "Winter restriction on listed roads",
+    "time": "07:00 - 18:00",
+    "region": "Auvergne-Rhône-Alpes",
+    "roads": FR_AURA_WINTER_ROADS,
+    "minimum_gross_weight_t": 7.5,
+    "verified": True,
+    "scope": "regional-road",
+    "source_url": (
+        "https://www.bison-fute.gouv.fr/IMG/pdf/26056_BROCHURE_2026_FR.pdf"
+    ),
+    "source_document_sha256": (
+        "9a10a1a153ab2841a0107f3b8f8f15fbde678a6cfeaa3af99bdee3310b546fe9"
+    ),
+    "source_published_at": "2026-06-26",
+    "source_checked_at": "2026-12-08",
+}
+VERIFIED_REGIONAL_RESTRICTIONS = {
+    ("FR", 2026): [
+        {
+            **FR_AURA_WINTER_RESTRICTION_2026,
+            "id": f"FR-AURA-WINTER-{date}",
+            "date": date,
+        }
+        for date in FR_AURA_WINTER_DATES_2026
+    ],
+}
 
 def fetch_holidays(country_code, year, retries=3, delay=2):
     """Stáhne státní svátky z veřejného API pro danou zemi a rok s opakovanými pokusy při výpadku."""
@@ -47,6 +92,10 @@ def build_country_data(code, year, holidays):
         "public_holidays": format_public_holidays(holidays),
         "holiday_bans": get_verified_holiday_bans(code, year),
     }
+
+    regional_restrictions = get_verified_regional_restrictions(code, year)
+    if regional_restrictions:
+        country_data["regional_restrictions"] = regional_restrictions
 
     if "regional_note" in metadata:
         country_data["regional_note"] = metadata["regional_note"]
@@ -88,6 +137,138 @@ def _has_verified_national_source(record):
         and parsed_source.scheme == "https"
         and bool(parsed_source.netloc)
     )
+
+def get_verified_regional_restrictions(code, year):
+    records = VERIFIED_REGIONAL_RESTRICTIONS.get((code, year), [])
+    ids = set()
+    for record in records:
+        if (
+            not isinstance(record, dict)
+            or not isinstance(record.get("id"), str)
+            or not record["id"].strip()
+            or record["id"] in ids
+            or not isinstance(record.get("date"), str)
+            or not isinstance(record.get("name"), str)
+            or not record["name"].strip()
+            or not isinstance(record.get("time"), str)
+            or not record["time"].strip()
+            or not isinstance(record.get("region"), str)
+            or not record["region"].strip()
+            or not isinstance(record.get("roads"), list)
+            or not record["roads"]
+            or not all(
+                isinstance(road, str) and road.strip()
+                for road in record["roads"]
+            )
+            or not isinstance(record.get("minimum_gross_weight_t"), (int, float))
+            or record["minimum_gross_weight_t"] <= 0
+            or not isinstance(record.get("source_document_sha256"), str)
+            or not re.fullmatch(
+                r"[a-f0-9]{64}", record["source_document_sha256"]
+            )
+            or record.get("verified") is not True
+            or record.get("scope") != "regional-road"
+            or not _has_verified_regional_source(record)
+        ):
+            raise ValueError(
+                f"Invalid verified regional restriction for {code} in {year}."
+            )
+        ids.add(record["id"])
+        for field in ("date", "source_published_at", "source_checked_at"):
+            try:
+                parsed_date = datetime.strptime(record[field], "%Y-%m-%d")
+            except (TypeError, ValueError) as error:
+                raise ValueError(
+                    f"Invalid {field} in regional restriction for {code} in {year}."
+                ) from error
+            if parsed_date.strftime("%Y-%m-%d") != record[field]:
+                raise ValueError(
+                    f"Invalid {field} in regional restriction for {code} in {year}."
+                )
+            if field == "date":
+                restriction_date = parsed_date
+        if restriction_date.year != year:
+            raise ValueError(
+                f"Regional restriction date is outside {year} for {code}."
+            )
+        if (
+            datetime.strptime(record["source_checked_at"], "%Y-%m-%d")
+            < datetime.strptime(record["source_published_at"], "%Y-%m-%d")
+        ):
+            raise ValueError(
+                f"Regional restriction was checked before publication for {code}."
+            )
+    return records
+
+def _has_verified_regional_source(record):
+    source_url = record.get("source_url")
+    parsed_source = urlparse(source_url) if isinstance(source_url, str) else None
+    return (
+        record.get("verified") is True
+        and record.get("scope") == "regional-road"
+        and parsed_source is not None
+        and parsed_source.scheme == "https"
+        and bool(parsed_source.netloc)
+    )
+
+def verify_bison_fute_regional_source(record=None, current_year=None):
+    source_page_url = "https://www.bison-fute.gouv.fr/brochure-poids-lourds,11832.html"
+    request_headers = {"User-Agent": "EuroTruckBanTracker data verifier"}
+    page_request = urllib.request.Request(
+        source_page_url,
+        headers=request_headers,
+    )
+    with urllib.request.urlopen(page_request, timeout=20) as response:
+        page = response.read().decode("utf-8")
+
+    documents = re.findall(
+        r"""href=["']([^"']*BROCHURE_(\d{4})_FR\.pdf)["']""",
+        page,
+        flags=re.IGNORECASE,
+    )
+    if not documents:
+        raise ValueError("Bison Futé's official brochure link was not found.")
+
+    latest_href, latest_year = max(documents, key=lambda item: int(item[1]))
+    latest_url = urljoin(source_page_url, latest_href)
+    if record is None:
+        expected_year = current_year or datetime.now().year
+        if int(latest_year) >= expected_year:
+            raise ValueError(
+                "A current-year Bison Futé brochure is available; review its "
+                "restrictions before publishing the feed."
+            )
+        return
+
+    if (
+        int(latest_year) > int(record["source_published_at"][:4])
+        or latest_url != record["source_url"]
+    ):
+        raise ValueError(
+            "Bison Futé published a new or changed annual brochure; "
+            "review its restrictions before updating the feed."
+        )
+
+    source_request = urllib.request.Request(
+        record["source_url"],
+        headers=request_headers,
+    )
+    with urllib.request.urlopen(source_request, timeout=30) as response:
+        source_document = response.read()
+
+    actual_checksum = hashlib.sha256(source_document).hexdigest()
+    if actual_checksum != record["source_document_sha256"]:
+        raise ValueError(
+            "The verified Bison Futé brochure changed; review its restrictions "
+            "before updating the feed."
+        )
+
+def verify_regional_restriction_sources(code, records, year):
+    if code == "FR":
+        verify_bison_fute_regional_source(
+            records[0] if records else None,
+            current_year=year,
+        )
 
 def get_country_metadata(code, year):
     """Return display metadata without treating legacy schedules as legal rules."""
@@ -155,7 +336,11 @@ def send_email_notification(new_version):
     app_password = os.environ.get("GMAIL_APP_PASSWORD")
     
     if not app_password:
-        print("Chybí GMAIL_APP_PASSWORD v proměnných prostředí, e-mail nebyl odeslán.")
+        print(
+            "Volitelné e-mailové upozornění nebylo odesláno. "
+            "Pro jeho zapnutí nastavte GMAIL_APP_PASSWORD jako GitHub Actions secret; "
+            "aktualizace dat pokračuje."
+        )
         return
 
     msg = MIMEMultipart()
@@ -180,7 +365,7 @@ def send_email_notification(new_version):
     except Exception as e:
         print(f"Chyba při odesílání e-mailu: {e}")
 
-def main():
+def main(country_codes=None):
     file_path = 'bans.json'
     tmp_file_path = 'bans.json.tmp'
     old_data = {"version": 1, "countries": {}}
@@ -201,8 +386,19 @@ def main():
         "PL", "PT", "RO", "SK", "SI", "ES", "SE"
     ]
 
-    new_countries_data = {}
-    for code in eu_countries:
+    if country_codes is None:
+        target_country_codes = eu_countries
+        new_countries_data = {}
+    else:
+        target_country_codes = [code.upper() for code in country_codes]
+        unsupported_codes = set(target_country_codes) - set(eu_countries)
+        if unsupported_codes:
+            raise ValueError(
+                f"Unsupported country codes: {', '.join(sorted(unsupported_codes))}"
+            )
+        new_countries_data = dict(old_data.get("countries", {}))
+
+    for code in target_country_codes:
         print(f"Stahuji a kompletuji data pro: {code}...")
         holidays = fetch_holidays(code, current_year)
         if holidays is None:
@@ -216,8 +412,13 @@ def main():
             current_year,
             holidays,
         )
+        verify_regional_restriction_sources(
+            code,
+            new_countries_data[code].get("regional_restrictions", []),
+            current_year,
+        )
 
-    if len(new_countries_data) != len(eu_countries):
+    if country_codes is None and len(new_countries_data) != len(eu_countries):
         print("CHYBA: Nejsou dostupná data pro všech 27 zemí. Stávající data ponechána beze změny.")
         return
 
@@ -263,8 +464,13 @@ def main():
             os.remove(tmp_file_path)
         return
     
+    updated_scope = (
+        "všech 27 zemí EU"
+        if country_codes is None
+        else ", ".join(target_country_codes)
+    )
     print(
-        f"Kalendář svátků pro všech 27 zemí EU byl aktualizován na verzi "
+        f"Kalendář svátků pro {updated_scope} byl aktualizován na verzi "
         f"{new_version} k: {new_data['last_updated']}. "
         "Z kalendáře se neodvozují zákazy jízdy."
     )
@@ -273,4 +479,11 @@ def main():
     send_email_notification(new_version)
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--country",
+        action="append",
+        help="Update only this country code; may be supplied more than once.",
+    )
+    arguments = parser.parse_args()
+    main(arguments.country)

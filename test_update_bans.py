@@ -1,3 +1,7 @@
+import contextlib
+import hashlib
+import io
+import os
 import unittest
 from unittest.mock import patch
 
@@ -93,6 +97,99 @@ class PublicHolidayFeedTests(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 update_bans.get_verified_holiday_bans("CZ", 2026)
+
+    def test_verified_regional_restrictions_are_emitted_separately(self):
+        country_data = update_bans.build_country_data("FR", 2026, [])
+
+        restrictions = country_data["regional_restrictions"]
+        self.assertEqual(len(restrictions), 5)
+        self.assertEqual(
+            [restriction["date"] for restriction in restrictions],
+            update_bans.FR_AURA_WINTER_DATES_2026,
+        )
+        self.assertTrue(
+            all(restriction["scope"] == "regional-road" for restriction in restrictions)
+        )
+        self.assertNotIn(
+            "regional_restrictions",
+            update_bans.build_country_data("FR", 2027, []),
+        )
+
+    def test_rejects_unverified_regional_restrictions(self):
+        record = {
+            **update_bans.FR_AURA_WINTER_RESTRICTION_2026,
+            "id": "FR-AURA-WINTER-2026-02-07",
+            "date": "2026-02-07",
+            "verified": False,
+        }
+        with patch.dict(
+            update_bans.VERIFIED_REGIONAL_RESTRICTIONS,
+            {("FR", 2026): [record]},
+            clear=True,
+        ):
+            with self.assertRaises(ValueError):
+                update_bans.get_verified_regional_restrictions("FR", 2026)
+
+    def test_bison_fute_monitor_checks_published_brochure_and_checksum(self):
+        source_document = b"official brochure fixture"
+        record = {
+            **update_bans.FR_AURA_WINTER_RESTRICTION_2026,
+            "source_document_sha256": hashlib.sha256(
+                source_document
+            ).hexdigest(),
+        }
+        source_page = (
+            b'<a href="IMG/pdf/26056_BROCHURE_2026_FR.pdf">2026 brochure</a>'
+        )
+        with patch.object(
+            update_bans.urllib.request,
+            "urlopen",
+            side_effect=[
+                io.BytesIO(source_page),
+                io.BytesIO(source_document),
+            ],
+        ):
+            update_bans.verify_bison_fute_regional_source(record)
+
+    def test_bison_fute_monitor_stops_when_a_newer_brochure_is_published(self):
+        record = update_bans.FR_AURA_WINTER_RESTRICTION_2026
+        source_page = (
+            b'<a href="26056_BROCHURE_2026_FR.pdf">2026</a>'
+            b'<a href="27001_BROCHURE_2027_FR.pdf">2027</a>'
+        )
+        with patch.object(
+            update_bans.urllib.request,
+            "urlopen",
+            return_value=io.BytesIO(source_page),
+        ):
+            with self.assertRaisesRegex(ValueError, "new or changed annual brochure"):
+                update_bans.verify_bison_fute_regional_source(record)
+
+    def test_bison_fute_monitor_requires_review_of_current_year_brochure(self):
+        source_page = (
+            b'<a href="26056_BROCHURE_2026_FR.pdf">2026</a>'
+        )
+        with patch.object(
+            update_bans.urllib.request,
+            "urlopen",
+            return_value=io.BytesIO(source_page),
+        ):
+            with self.assertRaisesRegex(ValueError, "current-year Bison Futé brochure"):
+                update_bans.verify_bison_fute_regional_source(
+                    current_year=2026,
+                )
+
+    def test_missing_email_secret_only_skips_optional_notification(self):
+        output = io.StringIO()
+        with patch.dict(os.environ, {"GMAIL_APP_PASSWORD": ""}):
+            with contextlib.redirect_stdout(output):
+                update_bans.send_email_notification(8)
+
+        self.assertIn(
+            "Volitelné e-mailové upozornění nebylo odesláno",
+            output.getvalue(),
+        )
+        self.assertIn("aktualizace dat pokračuje", output.getvalue())
 
 
 if __name__ == "__main__":
