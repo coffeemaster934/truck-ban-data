@@ -1,6 +1,6 @@
 {
-  "version": 8,
-  "last_updated": "2026-12-08",
+  "version": 9,
+  "last_updated": "2026-12-11",
   "countries": {
     "AT": {
       "country_name": "AT",
@@ -979,6 +979,10 @@
         {
           "date": "2026-11-01",
           "name": "Mindenszentek"
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Szenteste"
         },
         {
           "date": "2026-12-25",
